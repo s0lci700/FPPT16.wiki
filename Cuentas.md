@@ -21,6 +21,33 @@ Handles database schema changes related to user accounts.
 ### 6. models.py
 Defines the data structure related to accounts, such as the User model.
 
+**CustomUser Model**
+The CustomUser model extends Django's AbstractUser and represents a user within the application. It includes the following fields:
+
+* role: Specifies the role of the user, with choices including "Alumno" (Student), "Profesor" (Teacher), or "No especificado" (Not specified).
+* email: The unique email address of the user.
+* first_name: The first name of the user (optional).
+* last_name: The last name of the user (optional).
+* avatar: An image field for the user's avatar, with a default image provided.
+* birth_date: The birth date of the user (optional).
+* date_joined: Automatically records the date the user joined.
+* last_login: Automatically records the last login date.
+
+The CustomUser model also includes a custom manager CustomUserManager for creating regular users and superusers.
+
+###  StudentProfile Model
+The StudentProfile model represents the profile of a student and includes the following fields:
+
+* user: A one-to-one relationship with the CustomUser model, limited to users with the role "Alumno."
+* year: Specifies the year of study, with choices including "Tercer Año" (Third Year) or "Cuarto Año" (Fourth Year).
+
+### TeacherProfile Model
+The TeacherProfile model represents the profile of a teacher and includes the following fields:
+
+* user: A one-to-one relationship with the CustomUser model, limited to users with the role "Profesor."
+These models provide a flexible structure for managing different user roles and profiles within the application. The CustomUser model serves as the base, with additional profile models for students and teachers to store specific information related to those roles.
+
+
 ### 7. signals.py
 Handles signals for actions like user creation, allowing for additional logic to be executed when certain events occur.
 
