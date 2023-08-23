@@ -21,7 +21,7 @@ Handles database schema changes related to user accounts.
 ### 6. models.py
 Defines the data structure related to accounts, such as the User model.
 
-**CustomUser Model**
+## CustomUser Model
 The CustomUser model extends Django's AbstractUser and represents a user within the application. It includes the following fields:
 
 * role: Specifies the role of the user, with choices including "Alumno" (Student), "Profesor" (Teacher), or "No especificado" (Not specified).
